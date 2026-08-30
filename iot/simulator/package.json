@@ -1,0 +1,13 @@
+{
+  "name": "aquasync-simulator",
+  "version": "1.0.0",
+  "description": "AquaSync fake IoT sensor simulator",
+  "main": "simulator.js",
+  "scripts": {
+    "start": "node simulator.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "mqtt": "^5.15.2"
+  }
+}
