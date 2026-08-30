@@ -1,3 +1,4 @@
+require("./mqtt/mqttClient");  // Import the MQTT client to establish a connection and subscribe to topics
 const express = require('express');
 const app = express();
 const PORT = 5000;
