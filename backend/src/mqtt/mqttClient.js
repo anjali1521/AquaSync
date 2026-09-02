@@ -33,6 +33,7 @@ client.on("message", async (topic, message) => {
       flowRate: data.flowRate,
       pumpStatus: data.pumpStatus,
       timestamp: data.timestamp,
+      deviceId: data.deviceId,
     });
 
     await reading.save();
