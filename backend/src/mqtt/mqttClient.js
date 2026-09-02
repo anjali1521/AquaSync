@@ -38,9 +38,6 @@ client.on("message", async (topic, message) => {
     });
 
     await reading.save();
-    console.log("Database:", mongoose.connection.db.databaseName);
-    console.log("Collection:", FlowReading.collection.name);
-    console.log("Saved ID:", reading._id);
 
     console.log("Flow reading saved to MongoDB");
   } catch (error) {
