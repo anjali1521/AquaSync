@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const mqtt = require("mqtt");
 require("dotenv").config();
 
@@ -33,9 +34,13 @@ client.on("message", async (topic, message) => {
       flowRate: data.flowRate,
       pumpStatus: data.pumpStatus,
       timestamp: data.timestamp,
+      deviceId: data.deviceId,
     });
 
     await reading.save();
+    console.log("Database:", mongoose.connection.db.databaseName);
+    console.log("Collection:", FlowReading.collection.name);
+    console.log("Saved ID:", reading._id);
 
     console.log("Flow reading saved to MongoDB");
   } catch (error) {
