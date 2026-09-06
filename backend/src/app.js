@@ -1,21 +1,27 @@
-require("dotenv").config(); 
-require("./mqtt/mqttClient");  // Import the MQTT client to establish a connection and subscribe to topics
-
-const connectDB = require("./config/db");//imprted from db.js to connect to mongodb
-const express = require('express');
+require("dotenv").config();
+require("./mqtt/mqttClient");
+const connectDB = require("./config/db");
+const express = require("express");
+const cors = require("cors");
+const flowRoutes = require("./routes/flowRoutes");
 
 const app = express();
 const PORT = 5000;
 
-connectDB();  // Connect to MongoDB
+connectDB();
 
-app.get('/health', (req, res) => {
+app.use(cors());
+app.use(express.json());
+
+app.get("/health", (req, res) => {
   res.json({
     status: "ok",
     message: "AquaSync backend is running"
   });
 });
 
+app.use("/api/flow", flowRoutes);
+
 app.listen(PORT, () => {
-  console.log(`AquaSync backend running on port ${PORT}`);
+  console.log("AquaSync backend running on port 5000");
 });

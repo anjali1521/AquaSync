@@ -41,10 +41,11 @@ function updateFlowRate() {
 
 function publishData() {
   const data = {
-    flowRate: flowRate,
-    pumpStatus: pumpStatus,
-    timestamp: new Date().toISOString(),
-  };
+  flowRate: flowRate,
+  pumpStatus: pumpStatus,
+  timestamp: new Date().toISOString(),
+  deviceId: "simulator-01"
+};
 
   client.publish(topic, JSON.stringify(data), { qos: 1 }, (error) => {
     if (error) {
