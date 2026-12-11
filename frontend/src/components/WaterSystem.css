@@ -1,0 +1,592 @@
+
+.wsx-system {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 25px;
+  border: 1px solid #d5e9f7;
+  border-radius: 22px;
+  overflow: hidden;
+  color: #173b57;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(74, 174, 238, .12), transparent 32%),
+    linear-gradient(145deg, #ffffff, #f0f8ff);
+  box-shadow: 0 14px 38px rgba(27, 105, 157, .10);
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.wsx-system *,
+.wsx-system *::before,
+.wsx-system *::after {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.wsx-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.wsx-eyebrow {
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+  color: #168bd0;
+}
+
+.wsx-heading h2 {
+  margin: 7px 0 5px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #123d5c;
+}
+
+.wsx-heading p {
+  margin: 0;
+  color: #7894a9;
+  font-size: 12px;
+}
+
+.wsx-live-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid #d4eafa;
+  border-radius: 30px;
+  background: #eaf6ff;
+  color: #147bb7;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .6px;
+}
+
+.wsx-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #13b981;
+  box-shadow: 0 0 0 4px rgba(19, 185, 129, .13);
+}
+
+.wsx-system.offline .wsx-status-dot,
+.wsx-system.no-flow .wsx-status-dot {
+  background: #e34e59;
+  box-shadow: 0 0 0 4px rgba(227, 78, 89, .12);
+}
+
+.wsx-system.low-flow .wsx-status-dot {
+  background: #e9a323;
+  box-shadow: 0 0 0 4px rgba(233, 163, 35, .12);
+}
+
+/* CANVAS */
+
+.wsx-canvas {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid #dcecf8;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(89, 190, 246, .13), transparent 65%),
+    linear-gradient(180deg, #fafdff, #edf7ff);
+}
+
+.wsx-diagram {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+}
+
+/* GROUND */
+
+.wsx-ground {
+  fill: none;
+  stroke: #b9d4e7;
+  stroke-width: 2;
+  stroke-dasharray: 5 8;
+}
+
+.wsx-ground-light {
+  fill: none;
+  stroke: #dcebf5;
+  stroke-width: 1;
+}
+
+/* TANK */
+
+.wsx-tank-body {
+  fill: #e8f6ff;
+  stroke: #348fc4;
+  stroke-width: 6;
+  filter: drop-shadow(0 5px 8px rgba(31, 119, 174, .12));
+}
+
+.wsx-tank-water {
+  animation: wsx-water-breathe 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.wsx-tank-wave {
+  fill: none;
+  stroke: #d5f5ff;
+  stroke-width: 3;
+  stroke-dasharray: 12 8;
+  animation: wsx-wave 3s linear infinite;
+}
+
+.wsx-wave-second {
+  opacity: .55;
+  animation-duration: 4s;
+}
+
+.wsx-tank-water-label {
+  fill: white;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+/* PIPE STRUCTURE */
+
+.wsx-pipe {
+  fill: none;
+  stroke: #3986b4;
+  stroke-width: 23;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wsx-pipe-inner {
+  fill: none;
+  stroke: #c5e5f7;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* WATER FLOW */
+
+.wsx-water-upstream,
+.wsx-water-to-pump,
+.wsx-water-after-pump {
+  fill: none;
+  stroke: #078fd8;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 3 18;
+  opacity: 0;
+}
+
+.wsx-system.normal-flow .wsx-water-upstream,
+.wsx-system.normal-flow .wsx-water-to-pump {
+  opacity: 1;
+  stroke: #078fd8;
+  animation: wsx-water-flow .7s linear infinite;
+}
+
+.wsx-system.normal-flow.pump-running .wsx-water-after-pump {
+  opacity: 1;
+  stroke: #078fd8;
+  animation: wsx-water-flow .7s linear infinite;
+}
+
+.wsx-system.low-flow .wsx-water-upstream,
+.wsx-system.low-flow .wsx-water-to-pump {
+  opacity: 1;
+  stroke: #f0ae26;
+  animation: wsx-water-flow 2.2s linear infinite;
+}
+
+.wsx-system.low-flow.pump-running .wsx-water-after-pump {
+  opacity: 1;
+  stroke: #f0ae26;
+  animation: wsx-water-flow 2.2s linear infinite;
+}
+
+.wsx-system.offline .wsx-water-upstream,
+.wsx-system.offline .wsx-water-to-pump,
+.wsx-system.offline .wsx-water-after-pump,
+.wsx-system.no-flow .wsx-water-upstream,
+.wsx-system.no-flow .wsx-water-to-pump,
+.wsx-system.no-flow .wsx-water-after-pump {
+  opacity: 0;
+  animation: none;
+}
+
+/* SENSOR */
+
+.wsx-sensor-body {
+  fill: #e5f5ff;
+  stroke: #2589c4;
+  stroke-width: 4;
+  filter: drop-shadow(0 5px 7px rgba(22, 121, 180, .12));
+}
+
+.wsx-sensor-water-fill {
+  fill: none;
+  stroke: #078fd8;
+  stroke-width: 14;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.wsx-system.normal-flow .wsx-sensor-water-fill {
+  opacity: 1;
+  stroke: #078fd8;
+}
+
+.wsx-system.low-flow .wsx-sensor-water-fill {
+  opacity: 1;
+  stroke: #f0ae26;
+}
+
+.wsx-sensor-water-pulse {
+  fill: none;
+  stroke: #c6f2ff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 18 30;
+  opacity: 0;
+}
+
+.wsx-system.normal-flow .wsx-sensor-water-pulse {
+  opacity: 1;
+  animation: wsx-sensor-pulse 1.1s linear infinite;
+}
+
+.wsx-system.low-flow .wsx-sensor-water-pulse {
+  opacity: 1;
+  stroke: #fff2bd;
+  animation: wsx-sensor-pulse 2.5s linear infinite;
+}
+
+.wsx-turbine-ring {
+  fill: rgba(255,255,255,.55);
+  stroke: #287eaf;
+  stroke-width: 3;
+}
+
+.wsx-turbine {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wsx-system.normal-flow .wsx-turbine {
+  animation: wsx-spin .8s linear infinite;
+}
+
+.wsx-system.low-flow .wsx-turbine {
+  animation: wsx-spin 2.5s linear infinite;
+}
+
+.wsx-turbine-blade {
+  fill: #168bc4;
+  stroke: #086b9f;
+  stroke-width: 2;
+}
+
+.wsx-turbine-center {
+  fill: white;
+}
+
+/* FLOW READING */
+
+.wsx-reading-card {
+  fill: #e1f4ff;
+  stroke: #9dd7f5;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 4px 8px rgba(36, 133, 190, .08));
+}
+
+.wsx-reading-number {
+  font-size: 20px;
+  font-weight: 850;
+  fill: #087dbd;
+}
+
+.wsx-reading-unit {
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .7px;
+  fill: #5e91b0;
+}
+
+/* PUMP */
+
+.wsx-pump-body {
+  fill: url(#wsxPumpFill);
+  stroke: #2487bc;
+  stroke-width: 4;
+  transition: fill .3s ease, stroke .3s ease;
+}
+
+.wsx-pump-body.wsx-pump-blocked {
+  fill: #ffe1e3;
+  stroke: #e34e59;
+  filter: drop-shadow(0 5px 9px rgba(227, 78, 89, .18));
+}
+
+.wsx-pump-body.wsx-pump-active {
+  fill: #c9edff;
+  stroke: #078bd0;
+  filter: drop-shadow(0 5px 10px rgba(7, 139, 208, .22));
+}
+
+.wsx-impeller-ring {
+  fill: #d8effc;
+  stroke: #3689b7;
+  stroke-width: 3;
+}
+
+.wsx-impeller {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wsx-impeller.running {
+  animation: wsx-spin .8s linear infinite;
+}
+
+.wsx-impeller-blade {
+  fill: #1789c0;
+  stroke: #086b9f;
+  stroke-width: 2;
+}
+
+.wsx-impeller-center {
+  fill: white;
+}
+
+/* PUMP STATUS */
+
+.wsx-pump-on {
+  fill: #d9f8e9;
+  stroke: #7bd3a8;
+  stroke-width: 1.5;
+}
+
+.wsx-pump-off {
+  fill: #ffe7e8;
+  stroke: #f0a5aa;
+  stroke-width: 1.5;
+}
+
+.wsx-pump-status-text {
+  fill: #345c76;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.wsx-status-green {
+  fill: #0eae72;
+}
+
+.wsx-status-red {
+  fill: #e34e59;
+}
+
+/* HOUSE */
+
+.wsx-house-body {
+  fill: #e9f5ff;
+  stroke: #3986b4;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.wsx-house-door {
+  fill: #b9e1f6;
+  stroke: #3986b4;
+  stroke-width: 3;
+}
+
+.wsx-house-window {
+  fill: #7bd4f7;
+  stroke: #3986b4;
+  stroke-width: 2;
+}
+
+/* LABELS */
+
+.wsx-svg-label {
+  fill: #174e73;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .6px;
+}
+
+.wsx-svg-small {
+  fill: #6488a2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+/* LEGEND */
+
+.wsx-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 19px 4px 3px;
+  margin-top: 16px;
+  border-top: 1px solid #dcebf5;
+}
+
+.wsx-bottom-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 19px;
+}
+
+.wsx-bottom-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #587b94;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wsx-key {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.wsx-key-blue {
+  background: #078fd8;
+  box-shadow: 0 0 8px rgba(7, 143, 216, .4);
+}
+
+.wsx-key-yellow {
+  background: #f0ae26;
+  box-shadow: 0 0 8px rgba(240, 174, 38, .35);
+}
+
+.wsx-key-red {
+  background: #e34e59;
+  box-shadow: 0 0 8px rgba(227, 78, 89, .3);
+}
+
+.wsx-bottom-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #587b94;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .5px;
+}
+
+.wsx-bottom-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0eae72;
+}
+
+.wsx-system.offline .wsx-bottom-status-dot,
+.wsx-system.no-flow .wsx-bottom-status-dot {
+  background: #e34e59;
+}
+
+.wsx-system.low-flow .wsx-bottom-status-dot {
+  background: #f0ae26;
+}
+
+/* ANIMATIONS */
+
+@keyframes wsx-water-flow {
+  to {
+    stroke-dashoffset: -42;
+  }
+}
+
+@keyframes wsx-sensor-pulse {
+  to {
+    stroke-dashoffset: -96;
+  }
+}
+
+@keyframes wsx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wsx-wave {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+@keyframes wsx-water-breathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .wsx-system {
+    padding: 15px;
+  }
+
+  .wsx-heading h2 {
+    font-size: 18px;
+  }
+
+  .wsx-live-status {
+    font-size: 9px;
+  }
+
+  .wsx-bottom {
+    align-items: flex-start;
+  }
+
+  .wsx-bottom-legend {
+    gap: 12px;
+  }
+
+  .wsx-bottom-status {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wsx-system *,
+  .wsx-system *::before,
+  .wsx-system *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+.wsx-canvas {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.wsx-diagram {
+  display: block;
+  width: 100%;
+  min-width: 1050px;
+  height: auto;
+}
