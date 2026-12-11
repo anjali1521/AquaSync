@@ -17,9 +17,7 @@ client.on("connect", () => {
       return;
     }
 
-    console.log(
-      `Subscribed to: ${process.env.MQTT_TOPIC_FLOW}`
-    );
+    console.log(`Subscribed to: ${process.env.MQTT_TOPIC_FLOW}`);
   });
 });
 
@@ -30,15 +28,18 @@ client.on("message", async (topic, message) => {
     const data = JSON.parse(message.toString());
 
     const reading = new FlowReading({
-      flowRate: data.flowRate,
-      pumpStatus: data.pumpStatus,
-      timestamp: data.timestamp,
-      deviceId: data.deviceId,
+      flowRate: Number(data.flowRate) || 0,
+      totalLitres: Number(data.totalLitres) || 0,
+      pumpStatus: data.pumpStatus || "OFF",
+      timestamp: data.timestamp
+        ? new Date(data.timestamp)
+        : new Date(),
+      deviceId: data.deviceId || "aquasync-01",
     });
 
     await reading.save();
 
-    console.log("Flow reading saved to MongoDB");
+    console.log("Flow reading saved to MongoDB:", reading);
   } catch (error) {
     console.error("MongoDB save error:", error.message);
   }
