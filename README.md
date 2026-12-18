@@ -1,64 +1,133 @@
-# AquaSync
+<div align="center">
 
-## Project Name
-AquaSync: IoT-Based Smart Water Flow Monitoring & Pump Management System
+# 💧 AquaSync
 
-## Short Project Description
-AquaSync is a final-year IoT project focused on smart water flow monitoring and pump management. The system is designed to collect water-flow data, track pump activity, and provide useful operational visibility for efficient water usage.
+### Smart Water Monitoring & Management System
 
-## Problem Statement
-Manual monitoring of water systems often leads to wasted water, delayed fault detection, lack of visibility into pump operations, and inefficient resource usage. There is a need for a low-cost, scalable, and automated monitoring system that can track flow, monitor pump status, and support better decision-making.
+Monitor water flow, understand usage patterns, and keep track of your water system through an IoT-powered dashboard.
 
-## Proposed Solution
-AquaSync will use sensor data, MQTT communication, a Node.js backend, MongoDB storage, and a React frontend to provide a complete monitoring and control workflow. The system will be developed in stages to support early mock testing before real hardware is integrated.
+[Features](#-features) · [Screenshots](#-screenshots) · [System Overview](#-system-overview) · [Getting Started](#-getting-started) · [Project Status](#-project-status)
 
-## Main Features We Plan to Implement
-- Real-time water-flow monitoring
-- Current flow-rate display
-- Pump status tracking
-- Water usage reporting
-- Historical data viewing
-- Alert and status notifications
-- Pump ON/OFF control
-- Data storage for readings and system events
+</div>
 
-## Technology Stack
-- Frontend: React
-- Backend: Node.js
-- Database: MongoDB
-- Communication: MQTT
-- IoT hardware: ESP8266 + YF-S201 flow sensor
-- Hardware control: Relay module + mini DC water pump
+---
 
-## High-Level Architecture
+## 📌 About the Project
+
+**AquaSync** is an IoT-based water monitoring project built to make water usage and system activity easier to observe. It brings sensor readings and water-system status together in a web dashboard, helping users monitor flow, review historical readings, and understand pump activity.
+
+The project is being developed around a simple idea: make water-system information easier to see and understand.
+
+## ✨ Features
+
+- **Dashboard overview** — View key information such as live flow rate, cumulative water volume, pump state, and device connectivity.
+- **Live water monitoring** — Follow the water path from the storage tank through the flow sensor and pump to the household supply.
+- **Water usage history** — Review recent readings and summary values, including average flow, peak flow, and water used.
+- **Flow trend visualization** — View how measured flow changes over time.
+- **Pulse analysis** — See estimated pulse frequency and an illustrative square-wave visualization based on the estimated frequency.
+- **Pump activity** — View the pump event timeline when pump-state events are available.
+- **Device status** — Check whether the monitoring device is connected.
+
+## 🖥️ Screenshots
+
+The screenshots below show the current web interface. They are included to demonstrate the design and available dashboard views; live hardware readings depend on the connected device.
+
+### Dashboard
+
+![AquaSync dashboard](<img width="1366" height="645" alt="Screenshot (292)" src="https://github.com/user-attachments/assets/18eb1e0d-8c26-4252-89a8-5d75651b16f2" />
+)
+
+### Live Monitoring
+
+![AquaSync live monitoring](<img width="1366" height="653" alt="Screenshot (293)" src="https://github.com/user-attachments/assets/fbc07752-c5cf-4ce8-a3c0-7a5eb34f56bc" />
+)
+
+### Water History
+
+![AquaSync water history](<img width="1366" height="641" alt="Screenshot (294)" src="https://github.com/user-attachments/assets/46caf869-9dbe-427e-b9db-be20c2d5b8c5" />
+)
+
+### Sensor & Pulse Analytics
+
+![AquaSync sensor analytics](<img width="1366" height="641" alt="Screenshot (295)" src="https://github.com/user-attachments/assets/52d1c0b9-b33a-40f1-b730-bacf3f4130a2" />
+)
+
+## 🔌 System Overview
+
+AquaSync is designed around a water monitoring setup:
+
+**Water storage → Flow sensor → Pump/control → Household water supply**
+
+The web interface displays the readings and system status made available by the connected IoT device.
+
+A photo of the complete hardware setup and wiring/connection diagram will be added here.
+
+<!-- Add your complete hardware connection photo or wiring diagram here when ready.
+Example:
+![AquaSync hardware connection](assets/hardware-connection.jpg)
+-->
+
+## 🧰 Technology Stack
+
+Add the exact technologies and hardware used in your implementation here.
+
+| Layer | Technology |
+|---|---|
+| Frontend | _Add framework / libraries_ |
+| Backend / API | _Add backend details_ |
+| Database | _Add database_ |
+| IoT hardware | _Add board / microcontroller_ |
+| Sensor | _Confirm sensor model_ |
+| Communication | _Add protocol / method_ |
+
+> Keep this section aligned with the actual implementation. Remove any rows that do not apply.
+
+## 🚀 Getting Started
+
+Setup instructions will be added once the public repository is ready for external use. They should cover:
+
+1. Prerequisites and required software versions.
+2. Cloning the repository.
+3. Installing dependencies.
+4. Configuring environment variables.
+5. Starting the application.
+6. Connecting and configuring the IoT hardware.
+
+Never commit API keys, database credentials, Wi-Fi passwords, or other secrets. Provide an `.env.example` file with placeholder values if the project requires environment variables.
+
+## 🗺️ Project Roadmap
+
+- [ ] Complete and verify the hardware-to-dashboard data flow.
+- [ ] Add the complete hardware connection photo / wiring diagram.
+- [ ] Document the confirmed hardware components and communication method.
+- [ ] Add installation and configuration instructions.
+- [ ] Test readings and water-volume calculations with the physical setup.
+- [ ] Prepare and document deployment.
+
+## 📁 Repository Structure
+
 ```text
-ESP8266 + YF-S201
-    ↓
-MQTT
-    ↓
-Node.js Backend
-    ↓
-MongoDB
-    ↓
-React Frontend
+AquaSync/
+├── README.md
+├── public/
+├── src/                  # or app/, pages/, components/, etc.
+└── ...
 ```
 
-## Development Phases
-### Phase 1: Repository Setup
-The project is currently in the repository/setup phase. This stage focuses on organizing the repository, defining the team structure, and preparing the GitHub workflow.
+The exact structure may vary depending on the current project files.
 
-### Phase 2: Mock Data Development
-The software will be developed using mock or simulated sensor data because hardware is not available yet. This allows the full system architecture to be validated before real hardware is introduced.
+## 🤝 Contributions
 
-### Phase 3: Real Hardware Integration
-The ESP8266 and YF-S201 sensor will eventually replace the simulator. The rest of the architecture should remain the same.
+Suggestions, bug reports, and improvements are welcome. If you would like to contribute, open an issue to discuss the change before submitting a pull request.
 
-## Team Structure
-- Team Leader: final coordination, GitHub management, code review, and integration oversight
-- Backend + MQTT: server-side logic and communication flow
-- Frontend + Dashboard: React interface and user experience
-- MongoDB + Data/Analytics: storage design and data handling
-- IoT + Simulator + Hardware: sensor simulation and hardware integration
+## 📄 License
 
-## Current Project Status
-Currently the project is in the repository/setup phase. Mock data will be used before hardware integration.
+Choose and add a license before accepting external contributions. Until a license is added, the repository is publicly viewable but standard copyright restrictions still apply.
+
+---
+
+<div align="center">
+
+**AquaSync — Smarter visibility for better water management.** 💧
+
+</div>
