@@ -111,17 +111,16 @@ Never commit API keys, database credentials, Wi-Fi passwords, or other secrets. 
 - [ ] Test readings and water-volume calculations with the physical setup.
 - [ ] Prepare and document deployment.
 
-## 📁 Repository Structure
 
-```text
-AquaSync/
-├── README.md
-├── public/
-├── src/                  # or app/, pages/, components/, etc.
-└── ...
-```
+## 📌 Project Information
 
-The exact structure may vary depending on the current project files.
+- **Project Name:** AquaSync
+- **Category:** Internet of Things (IoT)
+- **Domain:** Smart Water Monitoring
+- **Project Type:** Hardware + Software
+- **Status:** Ongoing Development
+
+AquaSync aims to provide an efficient and user-friendly way to monitor water flow, track usage, and observe water system activity through an IoT-powered platform.
 
 ## 🤝 Contributions
 
