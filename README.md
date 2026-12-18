@@ -28,29 +28,36 @@ The project is being developed around a simple idea: make water-system informati
 - **Pump activity** — View the pump event timeline when pump-state events are available.
 - **Device status** — Check whether the monitoring device is connected.
 
+
 ## 🖥️ Screenshots
 
-The screenshots below show the current web interface. They are included to demonstrate the design and available dashboard views; live hardware readings depend on the connected device.
+The following screenshots showcase the AquaSync web interface and its monitoring features.
 
 ### Dashboard
 
-![AquaSync dashboard](<img width="1366" height="645" alt="Screenshot (292)" src="https://github.com/user-attachments/assets/18eb1e0d-8c26-4252-89a8-5d75651b16f2" />
-)
+<img width="70%" alt="AquaSync Dashboard" src="https://github.com/user-attachments/assets/18eb1e0d-8c26-4252-89a8-5d75651b16f2" />
 
 ### Live Monitoring
 
-![AquaSync live monitoring](<img width="1366" height="653" alt="Screenshot (293)" src="https://github.com/user-attachments/assets/fbc07752-c5cf-4ce8-a3c0-7a5eb34f56bc" />
-)
+<img width="70%" alt="AquaSync Live Monitoring" src="https://github.com/user-attachments/assets/fbc07752-c5cf-4ce8-a3c0-7a5eb34f56bc" />
 
 ### Water History
 
-![AquaSync water history](<img width="1366" height="641" alt="Screenshot (294)" src="https://github.com/user-attachments/assets/46caf869-9dbe-427e-b9db-be20c2d5b8c5" />
-)
+<img width="70%" alt="AquaSync Water History" src="https://github.com/user-attachments/assets/46caf869-9dbe-427e-b9db-be20c2d5b8c5" />
 
 ### Sensor & Pulse Analytics
 
-![AquaSync sensor analytics](<img width="1366" height="641" alt="Screenshot (295)" src="https://github.com/user-attachments/assets/52d1c0b9-b33a-40f1-b730-bacf3f4130a2" />
-)
+<img width="70%" alt="AquaSync Sensor Analytics" src="https://github.com/user-attachments/assets/52d1c0b9-b33a-40f1-b730-bacf3f4130a2" />
+
+## 🔌 Hardware Setup & Connections
+
+The physical hardware setup of AquaSync, showing the complete connections between the microcontroller, water flow sensor, pump, and other components.
+
+<img width="50%" alt="IMG-20261214-WA0015" src="https://github.com/user-attachments/assets/b66a1631-2f92-46ab-9f0c-17578d858f0b" />
+<img width="50%" alt="IMG-20261214-WA0017" src="https://github.com/user-attachments/assets/f66fec6f-e57b-4766-a4f0-cd3c676facb5" />
+
+
+
 
 ## 🔌 System Overview
 
@@ -122,7 +129,11 @@ Suggestions, bug reports, and improvements are welcome. If you would like to con
 
 ## 📄 License
 
-Choose and add a license before accepting external contributions. Until a license is added, the repository is publicly viewable but standard copyright restrictions still apply.
+Copyright © 2026 AquaSync. All rights reserved.
+
+This repository is publicly available for viewing and educational reference. No permission is granted to copy, modify, distribute, or use this project without prior written permission from the project owner.
+
+For permissions or inquiries, please contact the project owner.
 
 ---
 
